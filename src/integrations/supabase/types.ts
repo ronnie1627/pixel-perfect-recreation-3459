@@ -26,6 +26,7 @@ export type Database = {
           subtitle: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           button_text?: string
@@ -61,6 +62,7 @@ export type Database = {
           show_on_home: boolean
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji?: string
@@ -100,6 +102,7 @@ export type Database = {
           published: boolean
           reel_code: string
         }
+        ComputedFields: never
         Insert: {
           amazon_url: string
           amazon_url_in?: string | null
@@ -140,6 +143,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -158,6 +162,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -175,7 +180,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_exists: { Args: never; Returns: boolean }
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
