@@ -9,6 +9,9 @@ import {
 import { toast } from "sonner";
 import { Loader2, LogOut, Plus, ExternalLink } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { AdminCategories } from "@/components/admin/AdminCategories";
+import { AdminBanners } from "@/components/admin/AdminBanners";
+import { AdminSettings } from "@/components/admin/AdminSettings";
 import { AdminTable } from "@/components/AdminTable";
 import { ProductForm, type ProductInput } from "@/components/ProductForm";
 import { SearchBar } from "@/components/SearchBar";
@@ -227,6 +230,7 @@ function AdminLogin() {
 function Dashboard({ email }: { email: string }) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const [section, setSection] = useState("products");
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StatusFilter>("all");
@@ -262,7 +266,10 @@ function Dashboard({ email }: { email: string }) {
       setEditing(null);
       void refresh();
     },
-    onError: (err) => toast.error(err instanceof Error ? err.message : "Couldn't save product."),
+    onError: (err) => {
+      const e = err as { code?: string; message?: string };
+      toast.error(e.code === "23505" ? "That episode number already exists. Choose a unique episode." : e.message || "Couldn't save product.");
+    },
   });
 
   const togglePublished = useMutation({
@@ -325,6 +332,15 @@ function Dashboard({ email }: { email: string }) {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-8">
+        <Tabs value={section} onValueChange={setSection} className="mb-6">
+          <TabsList className="flex h-auto w-fit max-w-full flex-wrap">
+            <TabsTrigger value="products">Products</TabsTrigger>
+            <TabsTrigger value="banners">Banners</TabsTrigger>
+            <TabsTrigger value="categories">Manage categories</TabsTrigger>
+            <TabsTrigger value="settings">Settings</TabsTrigger>
+          </TabsList>
+        </Tabs>
+        {section === "banners" ? <AdminBanners /> : section === "categories" ? <AdminCategories /> : section === "settings" ? <AdminSettings /> : <>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold">Products</h1>
@@ -402,6 +418,7 @@ function Dashboard({ email }: { email: string }) {
             </>
           )}
         </div>
+        </>}
       </main>
 
       <Dialog

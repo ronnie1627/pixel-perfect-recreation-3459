@@ -7,7 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import type { Product } from "@/lib/products";
 
 /** Photo tile: product photo, episode, name and link button. */
-export function PhotoTile({ product, onRemove }: { product: Product; onRemove?: () => void }) {
+export function PhotoTile({ product, onRemove }: { product: Product; onRemove?: (() => void) | undefined }) {
   const params = { episode: String(product.episode) };
   return (
     <Reveal className="h-full">

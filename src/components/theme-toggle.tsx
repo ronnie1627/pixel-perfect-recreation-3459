@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export const THEME_STORAGE_KEY = "vettly-theme";
 
-/** Runs in <head> before paint so the stored theme never flashes. Dark is default. */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t!=="light"){document.documentElement.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}})();`;
+
+/** Dark by default; theme changes are in-memory only, not browser storage. */
+export const themeInitScript = `document.documentElement.classList.add("dark");`;
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(true);
@@ -18,11 +18,7 @@ export function ThemeToggle() {
     const next = !dark;
     setDark(next);
     document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, next ? "dark" : "light");
-    } catch {
-      /* storage unavailable */
-    }
+
   }
 
   return (
