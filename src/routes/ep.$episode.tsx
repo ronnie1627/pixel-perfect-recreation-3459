@@ -36,7 +36,15 @@ export const Route = createFileRoute("/ep/$episode")({
   head: ({ loaderData }) => {
     const p = loaderData?.product;
     if (!p) {
-      return { meta: [{ title: "Product not found – Vettly" }, { name: "robots", content: "noindex" }] };
+      return { meta: [
+        { title: "Product unavailable – Vettly" },
+        { name: "description", content: "This Vettly product is unavailable. Browse more tested picks." },
+        { property: "og:title", content: "Product unavailable – Vettly" },
+        { property: "og:description", content: "Browse more tested picks on Vettly." },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+        { name: "robots", content: "noindex" },
+      ] };
     }
     const title = `Ep. ${p.episode}: ${p.name} – Vettly`;
     const description = `${p.name}${p.brand ? ` by ${p.brand}` : ""} — tested in episode ${p.episode}. Watch the reel, then grab the Amazon link.`;

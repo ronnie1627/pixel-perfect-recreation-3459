@@ -121,3 +121,12 @@ describe("categories", () => {
     expect(categoryLabel({ main_category: "Tools & DIY", category: "Repair" })).toBe("Tools & DIY · Repair");
   });
 });
+
+
+describe("public paging", () => {
+  it("loads six reels and twelve photos per page", async () => {
+    const { REEL_PAGE_SIZE, PHOTO_PAGE_SIZE } = await import("./products");
+    expect(REEL_PAGE_SIZE).toBe(6);
+    expect(PHOTO_PAGE_SIZE).toBe(12);
+  });
+});

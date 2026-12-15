@@ -30,9 +30,14 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Product reads/writes go through the browser Supabase client in `src/lib/products.ts`; RLS (published-only for visitors, `has_role(admin)` for writes) is the security boundary, so no server functions are needed.
+- Product reads/writes go through the browser Supabase client in `src/lib/products.ts`; RLS (published-only for visitors, `has_role(admin)` for writes) is the security boundary; the public episode page alone uses a publishable-key server function for share metadata.
 - The single admin is bootstrapped by a trigger on `auth.users`: the first account gets the admin role and every later sign-up is rejected — keep that trigger if auth changes.
 - `/admin` is a client-only route (`ssr: false`) that renders its own login form instead of using an `_authenticated` layout, because the spec wants login at `/admin`.
 - Search parsing lives in pure helpers in `src/lib/search.ts` / `src/lib/links.ts` with tests in `src/lib/search.test.ts`; change rules there, not in components.
-- Which Amazon link a button opens is decided only by `pickAmazonLink` in `src/lib/country.ts` (tested in `country.test.ts`); the "Shop from" choice lives in an in-memory store there, never in cookies or storage, so visitors aren't tracked.
+- Which Amazon link a button opens is decided only by `pickAmazonLink` in `src/lib/country.ts` (tested in `country.test.ts`); the "Shop from" choice lives in `?country=` and is retained across public links, never in cookies or storage.
 - Reels show only the video: `src/components/ReelEmbed.tsx` crops Instagram's cross-origin embed chrome with fixed header/footer offsets (measured constant across embed widths). Keep those offsets in that one component and re-measure if the embed ever shows or clips part of the video.
+
+- Public pages share `components/site/SiteShell.tsx`; admin keeps its own login and layout so public navigation never changes admin access.
+- Catalog reads live in `lib/catalog.ts`, browser-only saved episodes in `lib/my-list.ts`, and Amazon cart links in `lib/cart.ts`; these isolate public catalog data from private visitor preferences.
+- Category rename/delete guards run in database triggers so all write paths preserve product assignments and require moving products before category deletion.
+- ProductFeed appends keyed pages (6 reels or 12 photos); ReelEmbed only mounts an iframe near the viewport to avoid loading every video at once.

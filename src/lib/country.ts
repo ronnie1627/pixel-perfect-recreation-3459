@@ -109,7 +109,7 @@ export function pickAmazonLink(
 export function parseCountryParam(value: unknown): ShopCountry | null {
   if (typeof value !== "string") return null;
   const code = value.trim().toUpperCase();
-  return code in COUNTRY_LABELS ? (code as ShopCountry) : null;
+  return Object.prototype.hasOwnProperty.call(COUNTRY_LABELS, code) ? (code as ShopCountry) : null;
 }
 
 export function countryParam(country: ShopCountry): string {
