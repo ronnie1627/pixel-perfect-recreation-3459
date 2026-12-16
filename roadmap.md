@@ -1,5 +1,10 @@
 # Vettly roadmap
 
+## Home banner update (Dec 16)
+- [ ] Clean the supplied banner image and add its saved image pointer.
+- [ ] Add the banner with the existing headline, subtitle, and Browse all products button.
+- [ ] Verify the home banner on desktop and phone without changing the product feed.
+
 ## Big update (uploaded brief, Nov 9)
 - [x] Database: categories, banners, settings tables; product category + ASIN columns; unique episode
 - [x] Shared shell: announcement bar, header (menu / logo / My list heart), drawer, search pill, Shop from pill, mobile bottom bar, footer with How it works
