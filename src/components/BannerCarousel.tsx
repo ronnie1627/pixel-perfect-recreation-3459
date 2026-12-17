@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowRight } from "lucide-react";
+import bannerAsset from "@/assets/vettly_home_banner.jpg.asset.json";
 import { InternalLink } from "@/components/InternalLink";
 import { Wordmark } from "@/components/Wordmark";
 import { publicBannersQuery } from "@/lib/catalog";
@@ -18,7 +19,7 @@ export type BannerContent = {
 
 const DEFAULT_BANNER: BannerContent & { id: string } = {
   id: "default",
-  image_url: "",
+  image_url: bannerAsset.url,
   title: "Vetted products. Real reviews.",
   subtitle: "Watch the reel, then grab the link — every product is tested on camera.",
   button_text: "Browse all products",
@@ -27,7 +28,8 @@ const DEFAULT_BANNER: BannerContent & { id: string } = {
 
 /** One banner. Also used for the live preview in the admin. */
 export function BannerSlide({ banner, isDefault = false }: { banner: BannerContent; isDefault?: boolean }) {
-  const image = isValidHttpUrl(banner.image_url) ? banner.image_url.trim() : "";
+  const imageUrl = banner.image_url.trim();
+  const image = isValidHttpUrl(imageUrl) || imageUrl.startsWith("/__l5e/assets-v1/") ? imageUrl : "";
   const link = isInternalPath(banner.link) ? banner.link.trim() : "";
   const body = (
     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[28px] bg-gradient-banner text-bar-foreground sm:aspect-[21/8]">
